@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hunter GamerZ</title>
+
+<!-- Hunter GamerZ Favicon -->
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="shortcut icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:Poppins,sans-serif;
+
+background:#000;
+
+color:#fff;
+
+overflow:auto;
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+
+/* =========================
+   BACKGROUND PARTICLES
+========================= */
+
+#particles{
+
+position:fixed;
+
+width:100%;
+
+height:100%;
+
+top:0;
+
+left:0;
+
+z-index:-2;
+
+background:
+
+radial-gradient(
+circle at center,
+rgba(255,215,0,.15),
+transparent 60%
+);
+
+}
+
+
+/* =========================
+   SMOOTH MOUSE COMET
+========================= */
+
+#mouseTrail{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:9999;
+}
+
+body.cursor-inside-card #mouseTrail{
+display:none;
+}
+
+@media (hover:none), (pointer:coarse){
+#mouseTrail{display:none;}
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+
+width:90%;
+
+max-width:700px;
+
+padding:35px;
+
+text-align:center;
+
+border-radius:25px;
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(15px);
+
+border:1px solid rgba(255,215,0,.3);
+
+box-shadow:
+
+0 0 25px rgba(255,215,0,.3),
+
+0 0 60px rgba(255,215,0,.15);
+
+animation:glow 3s infinite alternate;
+
+}
+
+
+/* CARD GLOW */
+
+@keyframes glow{
+
+from{
+
+box-shadow:
+
+0 0 20px rgba(255,215,0,.25);
+
+}
+
+to{
+
+box-shadow:
+
+0 0 50px rgba(255,215,0,.5);
+
+}
+
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.logo{
+
+width:180px;
+
+border-radius:50%;
+
+border:4px solid gold;
+
+box-shadow:0 0 30px gold;
+
+margin-bottom:20px;
+
+animation:float 3s ease-in-out infinite;
+
+cursor:pointer;
+
+}
+
+
+@keyframes float{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+h1{
+
+font-family:Orbitron,sans-serif;
+
+font-size:3rem;
+
+color:gold;
+
+text-shadow:0 0 20px gold;
+
+}
+
+
+/* =========================
+   TYPING
+========================= */
+
+.typing{
+
+font-size:1.1rem;
+
+margin-top:10px;
+
+color:#ddd;
+
+height:30px;
+
+}
+
+
+/* =========================
+   DESCRIPTION
+========================= */
+
+.description{
+
+margin-top:20px;
+
+line-height:1.8;
+
+color:#ccc;
+
+}
+
+
+/* =========================
+   GAME TAGS
+========================= */
+
+.tags{
+
+margin-top:25px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-wrap:wrap;
+
+gap:10px;
+
+}
+
+
+/* PREMIUM GAME BUTTONS */
+
+.tags span{
+display:inline-block;
+margin:0;
+padding:9px 17px;
+border:1px solid rgba(255,215,0,.55);
+border-radius:30px;
+background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(255,255,255,.04),rgba(255,170,0,.10));
+color: #ffe98a;
+font-weight:600;
+letter-spacing:.3px;
+text-shadow:0 0 8px rgba(255,215,0,.25);
+cursor:pointer;
+transition:transform .3s ease,background .3s ease,box-shadow .3s ease,color .3s ease,border-color .3s ease;
+box-shadow:inset 0 0 12px rgba(255,215,0,.04),0 0 8px rgba(255,215,0,.08);
+}
+
+.tags span:hover{
+
+background:
+linear-gradient(
+135deg,
+#ffd84d,
+#ffe98a,
+#ffc400
+);
+
+color:#1a1200;
+
+border-color:#ffd700;
+
+transform:
+translateY(-5px)
+scale(1.06);
+
+text-shadow:none;
+
+box-shadow:
+0 0 10px rgba(255,215,0,.45),
+0 0 22px rgba(255,215,0,.20),
+inset 0 0 8px rgba(255,255,255,.35);
+}
+
+/* =========================
+   SOCIAL BUTTONS
+========================= */
+
+.socials{
+
+margin-top:30px;
+
+display:flex;
+
+justify-content:center;
+
+gap:12px;
+
+flex-wrap:wrap;
+
+}
+
+
+.social-btn{
+
+padding:9px 17px;
+
+border-radius:30px;
+
+text-decoration:none;
+
+font-weight:600;
+
+letter-spacing:.3px;
+
+color:#ffe98a;
+
+border:1px solid rgba(255,215,0,.55);
+
+background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(255,255,255,.04),rgba(255,170,0,.10));
+
+text-shadow:0 0 8px rgba(255,215,0,.25);
+
+cursor:pointer;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+gap:8px;
+
+transition:transform .3s ease,background .3s ease,box-shadow .3s ease,color .3s ease,border-color .3s ease;
+
+box-shadow:inset 0 0 12px rgba(255,215,0,.04),0 0 8px rgba(255,215,0,.08);
+
+}
+
+.social-btn i{
+
+font-size:18px;
+
+transition:
+
+transform .25s ease;
+
+}
+
+
+.social-btn:hover{
+
+background:
+linear-gradient(
+135deg,
+#ffd84d,
+#ffe98a,
+#ffc400
+);
+
+color:#1a1200;
+
+border-color:#ffd700;
+
+transform:
+translateY(-5px)
+scale(1.06);
+
+text-shadow:none;
+
+box-shadow:
+0 0 10px rgba(255,215,0,.45),
+0 0 22px rgba(255,215,0,.20),
+inset 0 0 8px rgba(255,255,255,.35);
+}
+
+
+.social-btn:hover i{
+
+transform:
+scale(1.15);
+
+color:#1a1200;
+}
+
+
+.social-btn:active{
+
+transform:
+
+translateY(-2px)
+scale(.98);
+
+}
+
+
+/* =========================
+   STATS
+========================= */
+
+.stats{
+margin-top:22px;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+}
+
+/* VIEWS = PLAIN TEXT, NO BOX */
+.stat{
+padding:0;
+border:none;
+background:transparent;
+color:#ffd700;
+font-weight:600;
+font-size:15px;
+cursor:default;
+transition:transform .25s ease,color .25s ease,text-shadow .25s ease;
+}
+
+.stat:hover{
+background:transparent;
+color:#fff;
+border:none;
+transform:translateY(-3px) scale(1.05);
+box-shadow:none;
+text-shadow:
+0 0 8px rgba(255,215,0,.8),
+0 0 18px rgba(255,215,0,.35);
+}
+
+
+/* =========================
+   LIKE BUTTON — GAME/SOCIAL STYLE
+========================= */
+
+.like-btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+margin:0;
+padding:9px 17px;
+border:1px solid rgba(255,215,0,.55);
+border-radius:30px;
+background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(255,255,255,.04),rgba(255,170,0,.10));
+color:#ffe98a;
+font-family:Poppins,sans-serif;
+font-size:15px;
+font-weight:600;
+letter-spacing:.3px;
+text-shadow:0 0 8px rgba(255,215,0,.25);
+cursor:pointer;
+transition:transform .3s ease,background .3s ease,box-shadow .3s ease,color .3s ease,border-color .3s ease;
+box-shadow:inset 0 0 12px rgba(255,215,0,.04),0 0 8px rgba(255,215,0,.08);
+}
+
+.like-btn i{
+font-size:17px;
+transition:transform .25s ease;
+}
+
+.like-btn:hover{
+background:
+linear-gradient(
+135deg,
+#ffd84d,
+#ffe98a,
+#ffc400
+);
+color:#1a1200;
+border-color:#ffd700;
+transform:translateY(-5px) scale(1.06);
+text-shadow:none;
+box-shadow:
+0 0 10px rgba(255,215,0,.45),
+0 0 22px rgba(255,215,0,.20),
+inset 0 0 8px rgba(255,255,255,.35);
+}
+
+.like-btn:hover i{
+transform:scale(1.15);
+color:#1a1200;
+}
+
+.like-btn:active{
+transform:translateY(-2px) scale(.98);
+}
+
+.like-btn.liked{
+background:linear-gradient(135deg,rgba(255,215,0,.18),rgba(255,255,255,.05),rgba(255,170,0,.14));
+color:#ffe98a;
+border-color:rgba(255,215,0,.7);
+box-shadow:inset 0 0 10px rgba(255,215,0,.08),0 0 8px rgba(255,215,0,.12);
+}
+
+.like-btn.liked i{
+transform:scale(1.15);
+}
+
+
+/* =========================
+   QR SECTION
+========================= */
+
+.qr-section{
+
+margin-top:30px;
+
+}
+
+
+.qr-image{
+
+width:180px;
+
+max-width:80%;
+
+border-radius:18px;
+
+border:2px solid gold;
+
+box-shadow:
+
+0 0 20px rgba(255,215,0,.5);
+
+cursor:pointer;
+
+transition:
+
+transform .3s ease,
+box-shadow .3s ease;
+
+}
+
+
+.qr-image:hover{
+
+transform:
+
+scale(1.05);
+
+box-shadow:
+
+0 0 30px gold;
+
+}
+
+
+.qr-text{
+
+margin-top:10px;
+
+color:#aaa;
+
+font-size:.85rem;
+
+}
+
+
+/* =========================
+   QR MODAL
+========================= */
+
+.qr-modal{
+
+position:fixed;
+
+inset:0;
+
+background:rgba(0,0,0,.88);
+
+backdrop-filter:blur(8px);
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:10000;
+
+padding:20px;
+
+}
+
+
+.qr-modal.active{
+
+display:flex;
+
+}
+
+
+.qr-modal img{
+
+max-width:90vw;
+
+max-height:90vh;
+
+width:auto;
+
+height:auto;
+
+object-fit:contain;
+
+border-radius:20px;
+
+border:3px solid gold;
+
+box-shadow:
+
+0 0 30px gold,
+0 0 70px rgba(255,215,0,.6);
+
+animation:qrZoom .25s ease;
+
+cursor:pointer;
+
+}
+
+
+@keyframes qrZoom{
+
+from{
+
+transform:scale(.7);
+
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+
+
+/* close button */
+
+.qr-close{
+
+position:absolute;
+
+top:25px;
+
+right:30px;
+
+font-size:35px;
+
+color:gold;
+
+cursor:pointer;
+
+text-shadow:0 0 15px gold;
+
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+
+margin-top:20px;
+
+color:#999;
+
+font-size:.9rem;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+.card{
+
+padding:25px 18px;
+
+}
+
+.logo{
+
+width:140px;
+
+}
+
+h1{
+
+font-size:2rem;
+
+}
+
+.description{
+
+font-size:.9rem;
+
+}
+
+.tags span{
+
+font-size:.85rem;
+
+padding:7px 12px;
+
+}
+
+.social-btn{
+
+padding:10px 15px;
+
+font-size:.9rem;
+
+}
+
+.stat{
+
+font-size:.85rem;
+
+}
+
+.qr-image{
+
+width:150px;
+
+}
+
+
+}
+
+
+/* =========================
+   SMALL SCREEN
+========================= */
+
+@media(max-width:450px){
+
+h1{
+
+font-size:1.7rem;
+
+}
+
+.socials{
+
+gap:8px;
+
+}
+
+.social-btn{
+
+padding:9px 12px;
+
+}
+
+.stats{
+width:100%;
+}
+
+.stat{
+font-size:.85rem;
+}
+
+.like-btn{
+padding:9px 14px;
+font-size:.85rem;
+}
+
+}
+
+
+/* =========================
+   EXTRA RESPONSIVE FIXES
+   ========================= */
+
+html{
+  width:100%;
+  min-height:100%;
+  overflow-x:hidden;
+}
+
+body{
+  width:100%;
+  min-height:100vh;
+  padding:24px 12px;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+
+.card{
+  width:min(700px, 100%);
+  max-width:100%;
+  margin:auto;
+}
+
+img{
+  max-width:100%;
+  height:auto;
+}
+
+@media (max-width:768px){
+  body{
+    padding:20px 10px;
+    align-items:flex-start;
+  }
+
+  .card{
+    width:100%;
+    padding:24px 16px;
+    border-radius:20px;
+  }
+
+  .logo{
+    width:140px;
+    max-width:42vw;
+  }
+
+  h1{
+    font-size:clamp(1.8rem, 8vw, 2.5rem);
+    line-height:1.15;
+    overflow-wrap:anywhere;
+  }
+
+  .typing{
+    font-size:clamp(.9rem, 3.5vw, 1.05rem);
+    min-height:30px;
+    height:auto;
+  }
+
+  .description{
+    font-size:.92rem;
+    line-height:1.7;
+  }
+
+  .tags,
+  .socials{
+    gap:8px;
+  }
+
+  .tags span,
+  .social-btn{
+    font-size:.84rem;
+    padding:8px 12px;
+  }
+
+  .stats{
+    gap:10px;
+    align-items:center;
+  }
+
+  .stat,
+  .like-btn{
+    font-size:.84rem;
+  }
+
+  .qr-image{
+    width:150px;
+    max-width:55vw;
+  }
+}
+
+@media (max-width:480px){
+  body{
+    padding:12px 7px;
+  }
+
+  .card{
+    padding:20px 12px;
+    border-radius:18px;
+  }
+
+  .logo{
+    width:120px;
+    max-width:38vw;
+    border-width:3px;
+    margin-bottom:14px;
+  }
+
+  h1{
+    font-size:clamp(1.5rem, 9vw, 2rem);
+  }
+
+  .description{
+    margin-top:14px;
+    font-size:.84rem;
+    line-height:1.65;
+  }
+
+  .tags,
+  .socials{
+    gap:7px;
+  }
+
+  .tags span,
+  .social-btn{
+    font-size:.76rem;
+    padding:7px 9px;
+  }
+
+  .social-btn{
+    gap:5px;
+  }
+
+  .social-btn i{
+    font-size:15px;
+  }
+
+  .stats{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+  }
+
+  .stat,
+  .like-btn{
+    font-size:.78rem;
+  }
+
+  .like-btn{
+    padding:8px 12px;
+  }
+
+  .qr-image{
+    width:130px;
+  }
+
+  .qr-text{
+    font-size:.75rem;
+    line-height:1.5;
+  }
+
+  .footer{
+    font-size:.76rem;
+    line-height:1.5;
+  }
+
+  .qr-close{
+    top:14px;
+    right:18px;
+    font-size:30px;
+  }
+
+  .qr-modal{
+    padding:12px;
+  }
+
+  .qr-modal img{
+    max-width:94vw;
+    max-height:82vh;
+  }
+}
+
+@media (max-width:350px){
+  .card{
+    padding:18px 9px;
+  }
+
+  .tags span,
+  .social-btn{
+    font-size:.7rem;
+    padding:6px 8px;
+  }
+
+  .description{
+    font-size:.78rem;
+  }
+
+  .stat,
+  .like-btn{
+    font-size:.72rem;
+  }
+}
+
+@media (hover:none), (pointer:coarse){
+  .tags span:hover,
+  .social-btn:hover,
+  .like-btn:hover{
+    transform:none;
+  }
+}
+
+
+/* =========================
+   PREMIUM LIGHT / DARK THEME
+========================= */
+:root{
+  color-scheme:dark;
+  --page-bg:#000;
+  --page-text:#fff;
+  --muted-text:#ccc;
+  --card-bg:rgba(255,255,255,.05);
+  --card-border:rgba(255,215,0,.3);
+  --surface-text:#ffe98a;
+  --particle-color:rgba(255,215,0,.85);
+  --theme-transition: background-color .65s ease, color .65s ease, border-color .65s ease, box-shadow .65s ease;
+}
+body{
+  background:var(--page-bg);
+  color:var(--page-text);
+  transition:var(--theme-transition);
+}
+.card{
+  background:var(--card-bg);
+  border-color:var(--card-border);
+  transition:var(--theme-transition);
+}
+html:has(body[data-theme="light"]){
+  min-height:100%;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(226,184,77,.34),transparent 34%),
+    radial-gradient(ellipse at 88% 78%,rgba(116,91,48,.19),transparent 38%),
+    linear-gradient(135deg,#d8cfbc 0%,#c8bea8 48%,#ded2b7 100%);
+  background-attachment:fixed;
+}
+html:has(body[data-theme="dark"]){
+  background:#000;
+}
+body[data-theme="light"]{
+  min-height:100vh;
+  background:transparent !important;
+  color-scheme:light;
+  /* Warm stone / antique-gold background: intentionally not white */
+  --page-bg:#cfc5ae;
+  --page-text:#211d15;
+  --muted-text:#514838;
+  --card-bg:rgba(239,229,202,.78);
+  --card-border:rgba(150,111,22,.52);
+  --surface-text:#725400;
+  --particle-color:rgba(133,96,18,.62);
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(226,184,77,.34),transparent 34%),
+    radial-gradient(ellipse at 88% 78%,rgba(116,91,48,.19),transparent 38%),
+    linear-gradient(135deg,#d8cfbc 0%,#c8bea8 48%,#ded2b7 100%);
+}
+body[data-theme="light"] .card{
+  /* Warm champagne glass instead of a flat white panel */
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(255,220,130,.25),transparent 48%),
+    radial-gradient(ellipse at 92% 92%,rgba(194,145,30,.12),transparent 45%),
+    linear-gradient(135deg,rgba(250,241,218,.88),rgba(239,229,202,.78));
+  border:1px solid rgba(169,126,20,.48);
+  box-shadow:
+    0 18px 48px rgba(82,61,14,.16),
+    0 0 26px rgba(208,163,48,.16),
+    inset 0 1px 0 rgba(255,255,255,.72);
+  backdrop-filter:blur(18px) saturate(125%);
+}
+body[data-theme="light"] .typing{color:#5c5548;}
+body[data-theme="light"] .description{color:#48443d;}
+body[data-theme="light"] .qr-text{color:#625d52;}
+body[data-theme="light"] .footer{color:#625d52;}
+body[data-theme="light"] .tags span,
+body[data-theme="light"] .social-btn,
+body[data-theme="light"] .like-btn{
+  color:#725400;
+  background:linear-gradient(135deg,rgba(255,215,0,.18),rgba(255,255,255,.82),rgba(255,190,0,.12));
+  border-color:rgba(177,133,0,.48);
+  text-shadow:none;
+  box-shadow:inset 0 0 12px rgba(255,215,0,.06),0 3px 12px rgba(90,70,0,.06);
+}
+body[data-theme="light"] .stat{color:#806000;}
+body[data-theme="light"] .tags span,
+body[data-theme="light"] .social-btn,
+body[data-theme="light"] .like-btn{
+  background:linear-gradient(135deg,rgba(255,232,173,.52),rgba(246,237,214,.72));
+}
+body[data-theme="light"] .stat:hover{color:#3d3000;}
+body[data-theme="light"] h1{
+  color:#9b7300;
+  text-shadow:0 2px 12px rgba(190,145,0,.18);
+}
+body[data-theme="light"] .logo{
+  border-color:#c49a18;
+  box-shadow:0 0 25px rgba(196,154,24,.38);
+}
+body[data-theme="light"] .qr-image{
+  border-color:#c49a18;
+  box-shadow:0 0 18px rgba(196,154,24,.28);
+}
+body[data-theme="light"] #particles{
+  z-index:-1;
+  background:
+    radial-gradient(circle at 18% 22%,rgba(255,218,130,.18),transparent 48%),
+    radial-gradient(circle at 82% 78%,rgba(110,83,34,.10),transparent 52%);
+}
+body[data-theme="light"] .qr-modal{
+  background:rgba(30,27,20,.78);
+}
+#themeToggle{
+  position:fixed;
+  top:20px;
+  right:20px;
+  z-index:10001;
+  width:60px;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  padding:0 9px;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:999px;
+  color:#f5f5f7;
+  background:#252529;
+  box-shadow:0 2px 8px rgba(0,0,0,.22),inset 0 1px 1px rgba(255,255,255,.04);
+  cursor:pointer;
+  transition:background .45s ease,border-color .45s ease,box-shadow .3s ease;
+}
+#themeToggle span{
+  position:relative;
+  display:block;
+  flex:0 0 18px;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:#f7f7fa;
+  transform:translateX(0);
+  transition:background .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);
+}
+/* Clean CSS-drawn crescent moon */
+#themeToggle span::after{
+  content:"";
+  position:absolute;
+  width:15px;
+  height:15px;
+  top:-3px;
+  left:7px;
+  border-radius:50%;
+  background:#252529;
+  transition:background .45s ease;
+}
+/* Clean sun with subtle rays */
+body[data-theme="light"] #themeToggle span{
+  width:10px;
+  height:10px;
+  flex-basis:10px;
+  margin:0 4px;
+  background:#a77b12;
+  box-shadow:0 -7px 0 -4px #a77b12,0 7px 0 -4px #a77b12,7px 0 0 -4px #a77b12,-7px 0 0 -4px #a77b12,5px 5px 0 -4px #a77b12,-5px -5px 0 -4px #a77b12,5px -5px 0 -4px #a77b12,-5px 5px 0 -4px #a77b12;
+}
+body[data-theme="light"] #themeToggle span::after{display:none;}
+#themeToggle:hover{box-shadow:0 3px 12px rgba(0,0,0,.3);}
+body[data-theme="light"] #themeToggle{
+  justify-content:flex-end;
+  color:#51400c;
+  background:#e9e9ed;
+  border-color:rgba(0,0,0,.08);
+  box-shadow:0 2px 8px rgba(0,0,0,.12),inset 0 1px 1px rgba(255,255,255,.8);
+}
+body[data-theme="light"] #themeToggle span{
+  color:#51400c;
+  transform:translateX(0);
+}
+#themeToggle:focus-visible{outline:3px solid #d9aa20;outline-offset:4px;}
+/*
+   PREMIUM LIQUID THEME REVEAL
+   The incoming page snapshot grows from the exact toggle-button position.
+   A restrained SVG displacement filter softens the edge without flashes,
+   particles, neon, or heavy blur.
+*/
+::view-transition-group(root){
+  animation-duration:900ms;
+  animation-timing-function:cubic-bezier(.22,.75,.18,1);
+}
+::view-transition-old(root){animation:none;z-index:1;}
+::view-transition-new(root){
+  z-index:2;
+  animation:liquidThemeReveal 900ms cubic-bezier(.22,.75,.18,1) both;
+  filter:url(#hgLiquidEdge);
+}
+@keyframes liquidThemeReveal{
+  from{clip-path:circle(0px at var(--theme-x, calc(100% - 44px)) var(--theme-y, 44px));}
+  to{clip-path:circle(var(--theme-reveal-radius, 150vmax) at var(--theme-x, calc(100% - 44px)) var(--theme-y, 44px));}
+}
+@media(max-width:480px){
+  #themeToggle{top:12px;right:12px;width:56px;height:32px;}
+}
+@media(prefers-reduced-motion:reduce){
+  body,.card,#themeToggle{transition:none!important;}
+  ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){
+    animation:none!important;filter:none!important;
+  }
+}
+
+</style>
+
+</head>
+
+
+<body data-theme="dark">
+<!-- Subtle organic distortion used only on the liquid reveal edge. -->
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+  <filter id="hgLiquidEdge" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.016" numOctaves="2" seed="7" result="liquidNoise"/>
+    <feDisplacementMap in="SourceGraphic" in2="liquidNoise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<button id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">
+  <span aria-hidden="true"></span>
+</button>
+
+
+
+<!-- BACKGROUND -->
+
+<canvas id="particles"></canvas>
+
+
+<!-- SMOOTH MOUSE COMET -->
+
+<canvas id="mouseTrail"></canvas>
+
+
+<!-- MAIN CARD -->
+
+<div class="card" id="mainCard">
+
+
+<img
+src="logo.png"
+class="logo"
+alt="Hunter GamerZ Logo"
+>
+
+
+<h1>Hunter GamerZ</h1>
+
+
+<div
+class="typing"
+id="typing">
+</div>
+
+
+<div class="description">
+
+🎮 Hunter GamerZ is a welcoming gaming community for Youtubers, Gamers and Friends.<br>
+
+Join voice chats, events, giveaways and enjoy amazing adventures together.<br>
+
+Become a part of the Hunter GamerZ Family today! 🚀🔥
+
+</div>
+
+
+<!-- =========================
+     GAME NAMES A-Z
+========================= -->
+
+<div class="tags">
+
+<span>Euro Truck Simulator 2</span>
+   
+<span>Free Fire</span>
+   
+<span>Grand Theft Auto V</span>
+
+<span>Minecraft</span>
+
+<span>PUBG</span>
+
+<span>Valorant</span>
+
+</div>
+
+
+<!-- =========================
+     SOCIAL BUTTONS
+========================= -->
+
+<div class="socials">
+
+
+<a
+href="https://discord.gg/mRJdyqGbZY"
+target="_blank"
+rel="noopener noreferrer"
+class="social-btn">
+
+<i class="fa-brands fa-discord"></i>
+
+Discord
+
+</a>
+
+
+<a
+href="https://www.youtube.com/channel/UCSrMuBlhGN1ChvRBWvm2xIg"
+target="_blank"
+rel="noopener noreferrer"
+class="social-btn">
+
+<i class="fa-brands fa-youtube"></i>
+
+YouTube
+
+</a>
+
+
+<a
+href="https://www.facebook.com/Hunter.gaming.2026"
+target="_blank"
+rel="noopener noreferrer"
+class="social-btn">
+
+<i class="fa-brands fa-facebook"></i>
+
+Facebook
+
+</a>
+
+
+<a
+href="https://www.instagram.com/hunter.gaming.26"
+target="_blank"
+rel="noopener noreferrer"
+class="social-btn">
+
+<i class="fa-brands fa-instagram"></i>
+
+Instagram
+
+</a>
+
+
+</div>
+
+
+<!-- =========================
+     QR IMAGE
+========================= -->
+
+<div class="qr-section">
+
+<img
+src="qr.png"
+class="qr-image"
+id="qrImage"
+alt="Hunter GamerZ QR Code"
+>
+
+<div class="qr-text">
+
+📲 Click the QR Code to Enlarge & Scan to Join Our Discord.
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     VIEW + LIKE COUNTER
+========================= -->
+
+<div class="stats">
+
+<div class="stat" id="viewCount">
+👁 Views: 0
+</div>
+
+<button
+class="like-btn"
+id="likeButton"
+type="button">
+<i class="fa-regular fa-heart"></i>
+<span id="likeText">Like</span>
+<span id="likeCount">0</span>
+</button>
+
+</div>
+
+
+<div class="footer">
+
+👑 Play Together • Grow Together • Hunt Together
+
+</div>
+
+
+</div>
+
+
+<!-- =========================
+     QR MODAL
+========================= -->
+
+<div
+class="qr-modal"
+id="qrModal">
+
+
+<div
+class="qr-close"
+id="qrClose">
+
+&times;
+
+</div>
+
+
+<img
+src="qr.png"
+alt="Large QR Code"
+id="qrLarge"
+>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =========================================
+   LIGHT / DARK THEME
+========================================= */
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = themeToggle.querySelector("span");
+const savedTheme = localStorage.getItem("hunter_gamerz_theme");
+let currentTheme = savedTheme === "light" ? "light" : "dark";
+let themeTransitionRunning = false;
+
+function applyTheme(theme){
+  currentTheme = theme;
+  document.body.dataset.theme = theme;
+  const isLight = theme === "light";
+  themeIcon.textContent = "";
+  themeToggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+  themeToggle.title = isLight ? "Switch to dark mode" : "Switch to light mode";
+  const particleColor = isLight ? "rgba(160,119,0,.62)" : "rgba(255,215,0,.85)";
+}
+
+applyTheme(currentTheme);
+
+themeToggle.addEventListener("click", () => {
+  if (themeTransitionRunning) return;
+
+  const nextTheme = currentTheme === "dark" ? "light" : "dark";
+  const rect = themeToggle.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const farthestX = Math.max(x, window.innerWidth - x);
+  const farthestY = Math.max(y, window.innerHeight - y);
+  const revealRadius = Math.ceil(Math.hypot(farthestX, farthestY) + 8);
+
+  const rootStyle = document.documentElement.style;
+  rootStyle.setProperty("--theme-x", `${x}px`);
+  rootStyle.setProperty("--theme-y", `${y}px`);
+  rootStyle.setProperty("--theme-reveal-radius", `${revealRadius}px`);
+
+  const change = () => {
+    applyTheme(nextTheme);
+    try {
+      localStorage.setItem("hunter_gamerz_theme", nextTheme);
+    } catch (error) {
+      console.warn("Theme preference could not be saved:", error);
+    }
+  };
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (document.startViewTransition && !reducedMotion) {
+    themeTransitionRunning = true;
+    try {
+      const transition = document.startViewTransition(change);
+      transition.finished.catch(() => {}).finally(() => {
+        themeTransitionRunning = false;
+      });
+    } catch (error) {
+      themeTransitionRunning = false;
+      change();
+    }
+  } else {
+    change();
+  }
+});
+
+/* =========================================
+   SUPABASE
+========================================= */
+
+const SUPABASE_URL =
+"https://wauxzzquzohmfrtasrbv.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable__GyOvUVMVZXs4rgeDOg6sw_-WxdhJ8I";
+
+
+const supabaseClient =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+
+/* =========================================
+   TYPING EFFECT
+========================================= */
+
+const texts=[
+
+"Active Community 🎉",
+
+"Voice Hangouts 🎙",
+
+"Events & Giveaways 🎁",
+
+"Friendly Environment 🛡",
+
+"Hunter GamerZ 👑"
+
+];
+
+
+let count=0;
+
+let index=0;
+
+let currentText="";
+
+let letter="";
+
+
+function type(){
+
+if(count===texts.length){
+
+count=0;
+
+}
+
+currentText=texts[count];
+
+letter=currentText.slice(0,++index);
+
+document.getElementById(
+"typing"
+).textContent=letter;
+
+
+if(letter.length===currentText.length){
+
+count++;
+
+index=0;
+
+setTimeout(type,1500);
+
+}else{
+
+setTimeout(type,80);
+
+}
+
+}
+
+
+type();
+
+
+/* =========================================
+   PARTICLES
+========================================= */
+
+const canvas =
+document.getElementById("particles");
+
+const ctx =
+canvas.getContext("2d");
+
+
+function resizeCanvas(){
+
+canvas.width =
+window.innerWidth;
+
+canvas.height =
+window.innerHeight;
+
+}
+
+
+resizeCanvas();
+
+
+let particles=[];
+
+
+for(let i=0;i<100;i++){
+
+particles.push({
+
+x:Math.random()*canvas.width,
+
+y:Math.random()*canvas.height,
+
+r:Math.random()*1.2+0.4,
+
+d:Math.random()*1.2+0.3
+
+});
+
+}
+
+
+function draw(){
+
+ctx.clearRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+
+
+ctx.fillStyle=document.body.dataset.theme==="light" ? "rgba(160,119,0,.62)" : "gold";
+
+
+for(let i=0;i<particles.length;i++){
+
+let p=particles[i];
+
+
+ctx.beginPath();
+
+
+ctx.arc(
+
+p.x,
+p.y,
+p.r,
+0,
+Math.PI*2,
+true
+
+);
+
+
+ctx.fill();
+
+
+p.y+=p.d;
+
+
+if(p.y>canvas.height){
+
+p.y=0;
+
+p.x=Math.random()*canvas.width;
+
+}
+
+}
+
+
+requestAnimationFrame(draw);
+
+}
+
+
+draw();
+
+
+window.addEventListener(
+"resize",
+resizeCanvas
+);
+
+
+/* =========================================
+   SMOOTH MOUSE COMET
+========================================= */
+
+const mouseCanvas=document.getElementById("mouseTrail");
+const mouseCtx=mouseCanvas.getContext("2d");
+
+let mouseX=window.innerWidth/2;
+let mouseY=window.innerHeight/2;
+let smoothX=mouseX;
+let smoothY=mouseY;
+let trail=[];
+
+function resizeMouseCanvas(){
+mouseCanvas.width=window.innerWidth;
+mouseCanvas.height=window.innerHeight;
+}
+
+resizeMouseCanvas();
+window.addEventListener("resize",resizeMouseCanvas);
+
+document.addEventListener("mousemove",(e)=>{
+mouseX=e.clientX;
+mouseY=e.clientY;
+});
+
+const mainCard=document.getElementById("mainCard");
+
+mainCard.addEventListener("mouseenter",()=>{
+document.body.classList.add("cursor-inside-card");
+trail=[];
+});
+
+mainCard.addEventListener("mouseleave",()=>{
+document.body.classList.remove("cursor-inside-card");
+trail=[];
+smoothX=mouseX;
+smoothY=mouseY;
+});
+
+function drawMouseTrail(){
+requestAnimationFrame(drawMouseTrail);
+
+smoothX+=(mouseX-smoothX)*0.18;
+smoothY+=(mouseY-smoothY)*0.18;
+
+trail.push({x:smoothX,y:smoothY});
+
+if(trail.length>16) trail.shift();
+
+mouseCtx.clearRect(0,0,mouseCanvas.width,mouseCanvas.height);
+
+for(let i=0;i<trail.length;i++){
+const p=trail[i];
+const progress=i/trail.length;
+const size=0.6+progress*1.8;
+const alpha=progress*0.55;
+
+mouseCtx.beginPath();
+mouseCtx.arc(p.x,p.y,size,0,Math.PI*2);
+mouseCtx.fillStyle=document.body.dataset.theme==="light" ? `rgba(160,119,0,${alpha})` : `rgba(255,215,0,${alpha})`;
+mouseCtx.fill();
+}
+
+mouseCtx.beginPath();
+mouseCtx.arc(smoothX,smoothY,2.5,0,Math.PI*2);
+mouseCtx.fillStyle=document.body.dataset.theme==="light" ? "#a07700" : "gold";
+mouseCtx.shadowBlur=10;
+mouseCtx.shadowColor=document.body.dataset.theme==="light" ? "#a07700" : "gold";
+mouseCtx.fill();
+mouseCtx.shadowBlur=0;
+}
+
+drawMouseTrail();
+
+
+/* =========================================
+   SUPABASE STATS
+========================================= */
+
+let currentStats=null;
+
+
+/* LOAD STATS */
+
+async function loadStats(){
+
+const {data,error}=
+
+await supabaseClient
+
+.from("website_stats")
+
+.select("*")
+
+.eq("id",1)
+
+.single();
+
+
+if(error){
+
+console.error(
+"Stats loading error:",
+error
+);
+
+return;
+
+}
+
+
+currentStats=data;
+
+
+/* VIEW COUNT */
+
+/*
+   প্রতিবার page refresh / reload / নতুন visit হলে
+   view ১ করে বাড়বে।
+*/
+const newViews = data.views + 1;
+
+const {error:updateError} =
+await supabaseClient
+
+.from("website_stats")
+
+.update({
+
+views:newViews
+
+})
+
+.eq("id",1);
+
+if(!updateError){
+
+currentStats.views =
+newViews;
+
+}
+
+
+/* SHOW VIEW */
+
+document.getElementById(
+"viewCount"
+).textContent=
+
+"👁 Views: "
++
+currentStats.views;
+
+
+/* SHOW LIKE */
+
+document.getElementById(
+"likeCount"
+).textContent=
+
+currentStats.likes;
+
+/*
+   প্রতিটি নতুন page load/refresh-এ নতুন করে Like করার সুযোগ।
+   তাই refresh করলে আগের like count কমবে না, কিন্তু আবার +1 করা যাবে।
+*/
+sessionStorage.removeItem("hunter_gamerz_liked");
+
+
+/* CHECK LIKE */
+/* Refresh-এর পর button আবার Like অবস্থায় থাকবে। */
+
+}
+
+
+/* =========================================
+   LIKE BUTTON
+========================================= */
+
+const likeButton =
+document.getElementById(
+"likeButton"
+);
+
+
+const likeText =
+document.getElementById(
+"likeText"
+);
+
+
+const likeIcon =
+likeButton.querySelector("i");
+
+
+function setLiked(){
+
+likeButton.classList.add(
+"liked"
+);
+
+likeIcon.className =
+"fa-solid fa-heart";
+
+likeText.textContent =
+"Liked";
+
+}
+
+
+function setUnliked(){
+
+likeButton.classList.remove(
+"liked"
+);
+
+likeIcon.className =
+"fa-regular fa-heart";
+
+likeText.textContent =
+"Like";
+
+}
+
+
+likeButton.addEventListener(
+"click",
+async function(){
+
+if(!currentStats){
+
+return;
+
+}
+
+
+const alreadyLiked =
+sessionStorage.getItem(
+"hunter_gamerz_liked"
+);
+
+
+/*
+   Like একবার দিলে সেটা আর unlike হবে না।
+   Refresh করলে localStorage reset করে নতুন করে like দেওয়া যাবে,
+   কিন্তু আগের like count কমবে না।
+*/
+if(alreadyLiked==="yes"){
+return;
+}
+
+/* LIKE */
+
+const newLikes =
+currentStats.likes+1;
+
+
+const {error}=
+
+await supabaseClient
+
+.from("website_stats")
+
+.update({
+
+likes:newLikes
+
+})
+
+.eq("id",1);
+
+
+if(error){
+
+console.error(error);
+
+return;
+
+}
+
+
+currentStats.likes =
+newLikes;
+
+
+/*
+   এই page session-এ button-টা Liked থাকবে।
+   Refresh হলে browser নতুন like দিতে পারবে।
+*/
+sessionStorage.setItem(
+"hunter_gamerz_liked",
+"yes"
+);
+
+setLiked();
+
+
+document.getElementById(
+"likeCount"
+).textContent =
+newLikes;
+
+}
+);
+
+
+/* =========================================
+   QR MODAL
+========================================= */
+
+const qrImage =
+document.getElementById(
+"qrImage"
+);
+
+
+const qrModal =
+document.getElementById(
+"qrModal"
+);
+
+
+const qrClose =
+document.getElementById(
+"qrClose"
+);
+
+
+qrImage.addEventListener(
+"click",
+function(){
+
+qrModal.classList.add(
+"active"
+);
+
+}
+);
+
+
+qrClose.addEventListener(
+"click",
+function(){
+
+qrModal.classList.remove(
+"active"
+);
+
+}
+);
+
+
+/* Click outside QR */
+
+qrModal.addEventListener(
+"click",
+function(e){
+
+if(e.target===qrModal){
+
+qrModal.classList.remove(
+"active"
+);
+
+}
+
+}
+);
+
+
+/* ESC CLOSE */
+
+document.addEventListener(
+"keydown",
+function(e){
+
+if(e.key==="Escape"){
+
+qrModal.classList.remove(
+"active"
+);
+
+}
+
+}
+);
+
+
+/* =========================================
+   START STATS
+========================================= */
+
+loadStats();
+
+</script>
+
+
+</body>
+
+</html>
