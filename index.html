@@ -1050,9 +1050,9 @@ body{
 html:has(body[data-theme="light"]){
   min-height:100%;
   background:
-    radial-gradient(ellipse at 12% 18%,rgba(226,184,77,.34),transparent 34%),
-    radial-gradient(ellipse at 88% 78%,rgba(116,91,48,.19),transparent 38%),
-    linear-gradient(135deg,#d8cfbc 0%,#c8bea8 48%,#ded2b7 100%);
+    radial-gradient(ellipse at 12% 18%,rgba(237,190,78,.42),transparent 34%),
+    radial-gradient(ellipse at 88% 78%,rgba(105,78,35,.24),transparent 38%),
+    linear-gradient(135deg,#c9b995 0%,#bcae91 48%,#d5c5a1 100%);
   background-attachment:fixed;
 }
 html:has(body[data-theme="dark"]){
@@ -1071,9 +1071,9 @@ body[data-theme="light"]{
   --surface-text:#725400;
   --particle-color:rgba(133,96,18,.62);
   background:
-    radial-gradient(ellipse at 12% 18%,rgba(226,184,77,.34),transparent 34%),
-    radial-gradient(ellipse at 88% 78%,rgba(116,91,48,.19),transparent 38%),
-    linear-gradient(135deg,#d8cfbc 0%,#c8bea8 48%,#ded2b7 100%);
+    radial-gradient(ellipse at 12% 18%,rgba(237,190,78,.42),transparent 34%),
+    radial-gradient(ellipse at 88% 78%,rgba(105,78,35,.24),transparent 38%),
+    linear-gradient(135deg,#c9b995 0%,#bcae91 48%,#d5c5a1 100%);
 }
 body[data-theme="light"] .card{
   /* Warm champagne glass instead of a flat white panel */
@@ -1121,10 +1121,28 @@ body[data-theme="light"] .qr-image{
   box-shadow:0 0 18px rgba(196,154,24,.28);
 }
 body[data-theme="light"] #particles{
-  z-index:-1;
+  z-index:0;
+  pointer-events:none;
   background:
-    radial-gradient(circle at 18% 22%,rgba(255,218,130,.18),transparent 48%),
-    radial-gradient(circle at 82% 78%,rgba(110,83,34,.10),transparent 52%);
+    radial-gradient(circle at 18% 22%,rgba(255,218,130,.22),transparent 48%),
+    radial-gradient(circle at 82% 78%,rgba(110,83,34,.13),transparent 52%);
+}
+body[data-theme="dark"] #particles{
+  z-index:0;
+  pointer-events:none;
+  background:radial-gradient(circle at center,rgba(255,215,0,.15),transparent 60%);
+}
+/* Explicit layer management: do not override fixed controls/modals/canvases. */
+#particles{z-index:0;pointer-events:none;}
+#mainCard{position:relative;z-index:2;min-width:0;}
+#mouseTrail{position:fixed;inset:0;z-index:9999;pointer-events:none;}
+#themeToggle{position:fixed;z-index:10001;}
+.qr-modal{position:fixed;z-index:10000;}
+#particles{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
 }
 body[data-theme="light"] .qr-modal{
   background:rgba(30,27,20,.78);
@@ -1223,6 +1241,85 @@ body[data-theme="light"] #themeToggle span{
     animation:none!important;filter:none!important;
   }
 }
+
+
+/* =========================================
+   CROSS-BROWSER / ALL-DEVICE LAYOUT SAFETY
+   Keep the main card centered and every fixed layer in its own correct stack.
+========================================= */
+html, body{
+  width:100%;
+  max-width:100%;
+  min-height:100%;
+  margin:0;
+}
+html{overflow-x:clip;}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(14px,3.5vh,36px) clamp(8px,2vw,24px);
+  overflow-x:clip;
+  overflow-y:auto;
+  isolation:isolate;
+}
+#particles{
+  position:fixed;
+  inset:0;
+  display:block;
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  z-index:0;
+  pointer-events:none;
+}
+#mainCard{
+  width:min(700px,100%);
+  max-width:700px;
+  min-width:0;
+  margin:auto;
+  flex:0 1 auto;
+  overflow-wrap:anywhere;
+}
+#mouseTrail{position:fixed;inset:0;width:100%;height:100%;z-index:9999;pointer-events:none;}
+#themeToggle{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:10001;}
+.qr-modal{position:fixed;inset:0;z-index:10000;}
+img,canvas,svg{max-width:100%;}
+.tags,.socials{max-width:100%;}
+.tags span,.social-btn,.like-btn{max-width:100%;overflow-wrap:anywhere;}
+.stats{
+  width:100%;
+  min-width:0;
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:clamp(8px,2vw,15px);
+}
+.stats .stat{flex:0 1 auto;min-width:0;white-space:nowrap;}
+.stats .like-btn{flex:0 0 auto;white-space:nowrap;}
+@media(max-width:768px){
+  body{justify-content:flex-start;padding:60px 12px 20px;}
+  #mainCard{width:100%;}
+}
+@media(max-width:480px){
+  body{padding:58px 8px 14px;}
+  #mainCard{padding:20px 12px;}
+  .stats{gap:8px;}
+  .stats .stat{font-size:clamp(11px,3.1vw,14px);}
+  .stats .like-btn{padding:8px 12px;font-size:clamp(11px,3.1vw,14px);gap:6px;}
+  .stats .like-btn i{font-size:15px;}
+}
+@media(max-width:350px){
+  .social-btn{padding:7px 8px;font-size:.72rem;}
+  .tags span{padding:6px 8px;font-size:.7rem;}
+  .stats .stat{font-size:11px;}
+  .stats .like-btn{padding:7px 9px;font-size:11px;gap:5px;}
+}
+@supports not (overflow:clip){html,body{overflow-x:hidden;}}
 
 </style>
 
@@ -1657,7 +1754,7 @@ canvas.height
 );
 
 
-ctx.fillStyle=document.body.dataset.theme==="light" ? "rgba(160,119,0,.62)" : "gold";
+ctx.fillStyle=document.body.dataset.theme==="light" ? "rgba(112,78,12,.78)" : "gold";
 
 
 for(let i=0;i<particles.length;i++){
